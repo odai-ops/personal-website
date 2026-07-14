@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odai Alsheikh — Cyber Security</title>
+<meta name="description" content="Odai Alsheikh — Cyber Security Trainee at Smart Methods Company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-alt:#0d131b;
+    --surface:#121a24;
+    --surface-2:#161f2b;
+    --border:#212c3a;
+    --border-soft:#1a2431;
+    --text:#e7edf3;
+    --text-dim:#8b9bad;
+    --text-faint:#556374;
+    --accent:#2dd4bf;
+    --accent-dim:#1c8f81;
+    --accent-2:#fbbf24;
+    --danger:#f87171;
+    --radius:10px;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(45,212,191,0.08), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 5% 10%, rgba(251,191,36,0.05), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  ::selection{ background:rgba(45,212,191,0.3); color:#fff; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(10,14,20,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:1120px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono); font-size:15px; letter-spacing:0.5px;
+    color:var(--text); text-decoration:none; display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 8px var(--accent); flex-shrink:0;
+  }
+  nav.links{ display:flex; gap:28px; }
+  nav.links a{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    text-decoration:none; letter-spacing:0.3px; transition:color 0.2s;
+  }
+  nav.links a:hover{ color:var(--accent); }
+  @media (max-width:640px){ nav.links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 90px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; padding:140px 0 60px; } }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent);
+    letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--accent-dim);
+  }
+
+  h1{
+    font-family:var(--display); font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.08; margin:0 0 20px; font-weight:600; letter-spacing:-0.5px;
+  }
+  h1 .accent{ color:var(--accent); }
+
+  .hero p.lead{
+    color:var(--text-dim); font-size:16.5px; max-width:480px; margin:0 0 32px;
+  }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13.5px; padding:12px 22px; border-radius:6px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--accent); color:#031310; font-weight:600;
+  }
+  .btn-primary:hover{ box-shadow:0 0 24px rgba(45,212,191,0.35); transform:translateY(-1px); }
+  .btn-ghost{
+    border-color:var(--border); color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--accent-dim); color:var(--accent); }
+
+  /* ---------- TERMINAL (signature element) ---------- */
+  .terminal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.6), 0 0 0 1px rgba(45,212,191,0.03);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 14px; background:var(--surface-2); border-bottom:1px solid var(--border);
+  }
+  .terminal-bar span{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .terminal-bar span:nth-child(1){ background:#f87171; }
+  .terminal-bar span:nth-child(2){ background:#fbbf24; }
+  .terminal-bar span:nth-child(3){ background:#34d399; }
+  .terminal-title{
+    margin-left:8px; font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+  }
+  .terminal-body{
+    padding:20px 22px 26px; font-family:var(--mono); font-size:13px; min-height:230px;
+    color:var(--text-dim);
+  }
+  .terminal-body .line{ margin:0 0 9px; white-space:pre-wrap; opacity:0; animation:reveal 0.3s forwards; }
+  .terminal-body .prompt{ color:var(--accent); }
+  .terminal-body .ok{ color:#34d399; }
+  .terminal-body .warn{ color:var(--accent-2); }
+  .terminal-body .cursor{
+    display:inline-block; width:7px; height:14px; background:var(--accent);
+    vertical-align:middle; animation:blink 1s step-end infinite;
+  }
+  @keyframes reveal{ to{ opacity:1; } }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:90px 0; border-top:1px solid var(--border-soft); }
+  .section-head{ margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{
+    font-family:var(--display); font-size:clamp(1.6rem,3vw,2.1rem); margin:0; font-weight:600;
+  }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:48px; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ color:var(--text-dim); font-size:15.5px; margin:0 0 16px; }
+  .about-grid strong{ color:var(--text); font-weight:600; }
+
+  .fact-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px;
+  }
+  .fact-row{
+    display:flex; justify-content:space-between; padding:11px 0;
+    border-bottom:1px solid var(--border-soft); font-size:13.5px;
+  }
+  .fact-row:last-child{ border-bottom:none; }
+  .fact-row .k{ font-family:var(--mono); color:var(--text-faint); }
+  .fact-row .v{ color:var(--text); text-align:right; }
+
+  /* experience */
+  .log-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px 30px; position:relative; overflow:hidden;
+  }
+  .log-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent);
+  }
+  .log-top{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;
+    margin-bottom:12px;
+  }
+  .log-top h3{ font-family:var(--display); font-size:1.2rem; margin:0; font-weight:600; }
+  .log-org{ color:var(--accent); font-weight:500; }
+  .log-status{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent-2);
+    border:1px solid rgba(251,191,36,0.35); padding:4px 10px; border-radius:20px;
+    letter-spacing:0.5px; white-space:nowrap;
+  }
+  .log-card p{ color:var(--text-dim); font-size:15px; margin:0 0 14px; max-width:640px; }
+  .log-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    background:var(--surface-2); border:1px solid var(--border); padding:5px 10px; border-radius:5px;
+  }
+
+  /* skills */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media (max-width:800px){ .skills-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .skill-card:hover{ border-color:var(--accent-dim); transform:translateY(-3px); }
+  .skill-icon{
+    width:36px; height:36px; border-radius:8px; background:var(--surface-2);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+    border:1px solid var(--border);
+  }
+  .skill-icon svg{ width:18px; height:18px; stroke:var(--accent); }
+  .skill-card h3{ font-family:var(--display); font-size:1.02rem; margin:0 0 8px; font-weight:600; }
+  .skill-card p{ color:var(--text-dim); font-size:13.8px; margin:0; }
+
+  /* focus areas */
+  .focus-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  @media (max-width:700px){ .focus-list{ grid-template-columns:1fr; } }
+  .focus-item{
+    display:flex; align-items:center; gap:14px; padding:16px 18px;
+    background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  }
+  .focus-item .mark{ font-family:var(--mono); color:var(--accent); font-size:13px; flex-shrink:0; }
+  .focus-item span.label{ color:var(--text); font-size:14.5px; }
+
+  /* contact */
+  .contact-panel{
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border); border-radius:14px;
+    padding:48px; text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-panel::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(45,212,191,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .contact-panel h2{
+    font-family:var(--display); font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 14px; font-weight:600;
+  }
+  .contact-panel p{ color:var(--text-dim); margin:0 0 30px; font-size:15.5px; }
+  .contact-email{
+    font-family:var(--mono); font-size:1.05rem; color:var(--accent); text-decoration:none;
+    border-bottom:1px solid var(--accent-dim); padding-bottom:3px; transition:opacity 0.2s;
+  }
+  .contact-email:hover{ opacity:0.8; }
+
+  footer{
+    padding:32px 0 48px; text-align:center; color:var(--text-faint); font-size:12.5px;
+    font-family:var(--mono);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="dot"></span>ODAI.SEC</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top">
+    <div>
+      <div class="eyebrow">Cyber Security</div>
+      <h1>Odai Alsheikh secures<br>systems <span class="accent">before attackers find them.</span></h1>
+      <p class="lead">Cyber security trainee at Smart Methods Company, focused on network defense, vulnerability assessment, and building solid security fundamentals from the ground up.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:Odaialsheikh2003@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="#experience">View experience</a>
+      </div>
+    </div>
+
+    <div class="terminal" role="img" aria-label="Terminal window showing a simulated security scan completing successfully">
+      <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <span class="terminal-title">odai@smart-methods: ~/security</span>
+      </div>
+      <div class="terminal-body" id="termBody"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">About</div>
+        <h2>Learning security by doing security</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div>
+          <p>I'm <strong>Odai Alsheikh</strong>, a cyber security professional currently training at <strong>Smart Methods Company</strong>. My focus is on understanding how systems get compromised so I can help build the defenses that stop it — from network fundamentals to hands-on vulnerability assessment.</p>
+          <p>I approach security as a discipline of curiosity: reading logs closely, questioning assumptions, and treating every misconfiguration as something worth understanding rather than just fixing. That mindset is what I bring to every task, training exercise, and real-world scenario I work through.</p>
+        </div>
+        <div class="fact-card">
+          <div class="fact-row"><span class="k">ROLE</span><span class="v">Cyber Security Trainee</span></div>
+          <div class="fact-row"><span class="k">ORG</span><span class="v">Smart Methods Company</span></div>
+          <div class="fact-row"><span class="k">FOCUS</span><span class="v">Network &amp; Application Security</span></div>
+          <div class="fact-row"><span class="k">STATUS</span><span class="v" style="color:var(--accent-2)">Actively Training</span></div>
+          <div class="fact-row"><span class="k">CONTACT</span><span class="v">Odaialsheikh2003@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Experience</div>
+        <h2>Current position</h2>
+      </div>
+      <div class="log-card reveal">
+        <div class="log-top">
+          <div>
+            <h3>Cyber Security Trainee</h3>
+            <div class="log-org">Smart Methods Company</div>
+          </div>
+          <div class="log-status">IN PROGRESS</div>
+        </div>
+        <p>Training across core security domains — network protection, vulnerability identification, and secure system practices — while building the practical skills needed to operate in a professional security team.</p>
+        <div class="log-tags">
+          <span class="tag">Network Security</span>
+          <span class="tag">Vulnerability Assessment</span>
+          <span class="tag">Security Fundamentals</span>
+          <span class="tag">Hands-on Training</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Capabilities</div>
+        <h2>Areas of focus</h2>
+      </div>
+      <div class="skills-grid reveal">
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+          </div>
+          <h3>Network Security</h3>
+          <p>Understanding traffic, protocols, and where networks are exposed to attack.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </div>
+          <h3>Vulnerability Assessment</h3>
+          <p>Scanning, identifying, and reasoning about weaknesses before they're exploited.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <h3>Linux &amp; Scripting</h3>
+          <p>Comfortable working in command-line environments for security tasks.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Access &amp; Identity</h3>
+          <p>Principles of authentication, authorization, and least-privilege design.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Monitoring &amp; Logs</h3>
+          <p>Reading system and network logs to spot anomalies and incidents early.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3>Incident Response Basics</h3>
+          <p>Following structured processes for identifying and containing security issues.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Right now</div>
+        <h2>Currently building toward</h2>
+      </div>
+      <div class="focus-list reveal">
+        <div class="focus-item"><span class="mark">&gt;</span><span class="label">Deepening hands-on penetration testing practice</span></div>
+        <div class="focus-item"><span class="mark">&gt;</span><span class="label">Strengthening knowledge of SOC workflows</span></div>
+        <div class="focus-item"><span class="mark">&gt;</span><span class="label">Working toward recognized security certifications</span></div>
+        <div class="focus-item"><span class="mark">&gt;</span><span class="label">Contributing to real security assessments at Smart Methods</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div class="eyebrow" style="justify-content:center;">Contact</div>
+        <h2>Open to opportunities in security</h2>
+        <p>Reach out for training collaborations, junior security roles, or just to talk security.</p>
+        <a class="contact-email" href="mailto:Odaialsheikh2003@gmail.com">Odaialsheikh2003@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Odai Alsheikh — Cyber Security
+</footer>
+
+<script>
+  // Terminal typing sequence
+  const lines = [
+    { html: '<span class="prompt">odai@smart-methods</span>:~$ initiate_scan --target self', delay: 0 },
+    { html: 'Loading modules... <span class="ok">done</span>', delay: 550 },
+    { html: 'Scanning ports............ <span class="ok">complete</span>', delay: 1000 },
+    { html: 'Checking known CVEs....... <span class="ok">0 critical found</span>', delay: 900 },
+    { html: 'Reviewing configs......... <span class="warn">2 recommendations</span>', delay: 900 },
+    { html: '', delay: 400 },
+    { html: '<span class="prompt">status:</span> profile hardened', delay: 500 },
+    { html: '<span class="prompt">identity:</span> Odai Alsheikh', delay: 400 },
+    { html: '<span class="prompt">role:</span>     Cyber Security Trainee', delay: 400 },
+    { html: '<span class="prompt">org:</span>      Smart Methods Company', delay: 400 },
+    { html: '<span class="cursor"></span>', delay: 500 }
+  ];
+
+  const body = document.getElementById('termBody');
+  let total = 0;
+  lines.forEach((l, i) => {
+    total += l.delay;
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = 'line';
+      div.innerHTML = l.html;
+      body.appendChild(div);
+    }, total);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
